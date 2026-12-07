@@ -37,6 +37,7 @@ jobs:
           docker logs lab6-test > test-container.log 2>&1
           docker rm -f lab6-test
           docker run -d --name lab6-stage -p 127.0.0.1:8080:8080 lab6:candidate
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 1; done
           docker inspect lab6-stage --format '{{.Image}}' > deployed-image-id.txt
           diff image-id.txt deployed-image-id.txt
           python3 test_probe.py > smoke-report.txt 2>&1
